@@ -1,0 +1,20 @@
+-- Стандартні (системні) категорії FR-07. Їх використовує ML-класифікатор (system_key).
+INSERT INTO categories (id, owner_id, name, name_normalized, color, icon, system_key, created_at, version) VALUES
+('00000000-0000-4000-8000-000000000001', NULL, 'Продукти',              'продукти',              '#22C55E', 'shopping-basket', 'groceries',     CURRENT_TIMESTAMP, 0),
+('00000000-0000-4000-8000-000000000002', NULL, 'Кафе та ресторани',     'кафе та ресторани',     '#F97316', 'utensils',        'restaurants',   CURRENT_TIMESTAMP, 0),
+('00000000-0000-4000-8000-000000000003', NULL, 'Транспорт',             'транспорт',             '#3B82F6', 'bus',             'transport',     CURRENT_TIMESTAMP, 0),
+('00000000-0000-4000-8000-000000000004', NULL, 'Житло та комунальні',   'житло та комунальні',   '#8B5CF6', 'home',            'housing',       CURRENT_TIMESTAMP, 0),
+('00000000-0000-4000-8000-000000000005', NULL, 'Зв’язок та інтернет',   'зв’язок та інтернет',   '#06B6D4', 'wifi',            'telecom',       CURRENT_TIMESTAMP, 0),
+('00000000-0000-4000-8000-000000000006', NULL, 'Здоров’я',              'здоров’я',              '#EF4444', 'heart-pulse',     'health',        CURRENT_TIMESTAMP, 0),
+('00000000-0000-4000-8000-000000000007', NULL, 'Розваги',               'розваги',               '#EC4899', 'party-popper',    'entertainment', CURRENT_TIMESTAMP, 0),
+('00000000-0000-4000-8000-000000000008', NULL, 'Одяг та взуття',        'одяг та взуття',        '#A855F7', 'shirt',           'clothing',      CURRENT_TIMESTAMP, 0),
+('00000000-0000-4000-8000-000000000009', NULL, 'Освіта',                'освіта',                '#0EA5E9', 'graduation-cap',  'education',     CURRENT_TIMESTAMP, 0),
+('00000000-0000-4000-8000-000000000010', NULL, 'Подорожі',              'подорожі',              '#14B8A6', 'plane',           'travel',        CURRENT_TIMESTAMP, 0),
+('00000000-0000-4000-8000-000000000011', NULL, 'Підписки',              'підписки',              '#6366F1', 'repeat',          'subscriptions', CURRENT_TIMESTAMP, 0),
+('00000000-0000-4000-8000-000000000012', NULL, 'Спорт',                 'спорт',                 '#84CC16', 'dumbbell',        'sport',         CURRENT_TIMESTAMP, 0),
+('00000000-0000-4000-8000-000000000013', NULL, 'Дім та побут',          'дім та побут',          '#F59E0B', 'sofa',            'household',     CURRENT_TIMESTAMP, 0),
+('00000000-0000-4000-8000-000000000014', NULL, 'Техніка',               'техніка',               '#64748B', 'laptop',          'electronics',   CURRENT_TIMESTAMP, 0),
+('00000000-0000-4000-8000-000000000015', NULL, 'Подарунки',             'подарунки',             '#F43F5E', 'gift',            'gifts',         CURRENT_TIMESTAMP, 0),
+('00000000-0000-4000-8000-000000000016', NULL, 'Краса та догляд',       'краса та догляд',       '#D946EF', 'sparkles',        'beauty',        CURRENT_TIMESTAMP, 0),
+('00000000-0000-4000-8000-000000000017', NULL, 'Тварини',               'тварини',               '#B45309', 'paw-print',       'pets',          CURRENT_TIMESTAMP, 0),
+('00000000-0000-4000-8000-000000000018', NULL, 'Інше',                  'інше',                  '#94A3B8', 'circle-ellipsis', 'other',         CURRENT_TIMESTAMP, 0);

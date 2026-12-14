@@ -1,0 +1,34 @@
+flowchart TB
+    subgraph Internet
+      Browser[User browser]
+    end
+    subgraph Edge["Edge / DMZ (production deployment)"]
+      DNS[DNS]
+      TLS[Reverse proxy / TLS termination]
+    end
+    subgraph AppTier["Application tier"]
+      SPA[React SPA static assets]
+      API[Spring Boot application]
+      ML[Embedded ML worker pool]
+      ACT[Spring Actuator health/info]
+    end
+    subgraph DataTier["Data tier — private network"]
+      DB[(PostgreSQL 16 primary)]
+      VOL[(Persistent DB volume)]
+      BACKUP[Backup container: pg_dump]
+      STORE[(Backup storage)]
+    end
+    subgraph External
+      SMTP[SMTP provider - optional]
+    end
+    Browser --> DNS --> TLS
+    TLS --> SPA
+    TLS --> API
+    API --> ML
+    API --> DB
+    ML --> DB
+    DB --> VOL
+    BACKUP --> DB
+    BACKUP --> STORE
+    API -. optional mail .-> SMTP
+    API --> ACT

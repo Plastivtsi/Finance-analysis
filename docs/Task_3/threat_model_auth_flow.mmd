@@ -1,0 +1,9 @@
+flowchart TD
+    U[Browser / User] --> TLS[TLS reverse proxy]
+    TLS --> API[Spring Security filter chain]
+    API --> JWT[JWT access token validation]
+    API --> AUTH[AuthService]
+    AUTH --> DB[(users / refresh_tokens / email_tokens)]
+    AUTH --> OUTBOX[outbox_emails]
+    OUTBOX -. optional .-> SMTP[SMTP]
+    U -->|verification/reset link| API

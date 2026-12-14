@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor User
+    participant FE as React SPA
+    participant API as GroupController
+    participant S as GroupExpenseService
+    participant Access as GroupAccess
+    participant Calc as SplitCalculator
+    participant DB as PostgreSQL/H2
+    participant Audit as AuditService
+    User->>FE: Вказує платника, суму, split rules
+    FE->>API: POST /groups/{id}/expenses
+    API->>S: create
+    S->>DB: lock group row
+    S->>Access: requireMember + requireActive
+    Access->>DB: check membership/status
+    S->>Calc: computeShares
+    Calc-->>S: shares
+    S->>DB: INSERT expense + expense_shares
+    S->>Audit: log EXPENSE_CREATED
+    Audit->>DB: INSERT group_audit_log
+    DB-->>S: commit
+    S-->>FE: GroupExpense DTO

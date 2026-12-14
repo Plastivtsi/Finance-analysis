@@ -1,0 +1,20 @@
+sequenceDiagram
+    actor User
+    participant FE as React SPA
+    participant API as AuthController
+    participant Auth as AuthService
+    participant DB as PostgreSQL/H2
+    participant Mail as MailService/Outbox
+    User->>FE: Заповнює реєстрацію
+    FE->>API: POST /auth/register
+    API->>Auth: validate + register
+    Auth->>DB: INSERT users + email_tokens
+    Auth->>Mail: send verification message
+    Mail->>DB: INSERT outbox_emails
+    DB-->>Auth: commit
+    Auth-->>FE: 201 / registration result
+    User->>FE: Відкриває verification link
+    FE->>API: POST/GET verification token
+    API->>Auth: verify token
+    Auth->>DB: mark token used, email_verified=true
+    API-->>FE: success

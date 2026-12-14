@@ -1,0 +1,33 @@
+
+sequenceDiagram
+    actor User
+    participant FE as React SPA
+    participant API as ExpenseController
+    participant S as ExpenseService
+    participant Q as ClassificationJobService
+    participant DB as PostgreSQL/H2
+    participant W as ClassificationWorker
+    participant M as ExpenseClassifier
+
+    User->>FE: Створює витрату без категорії
+    FE->>API: POST /expenses
+    API->>S: create
+    S->>DB: INSERT expense
+    S->>Q: enqueue(expense, sourceVersion, modelVersion)
+    Q->>DB: INSERT classification_jobs
+    API-->>FE: expense + job reference/status
+
+    loop Poll interval
+        W->>Q: claim()
+        Q->>DB: SELECT ... FOR UPDATE SKIP LOCKED
+        DB-->>Q: job + lease token
+        Q-->>W: claimed job
+        W->>M: predict(description)
+        M-->>W: category + confidence
+        W->>Q: complete(lease, sourceVersion, result)
+        Q->>DB: Verify lease and version
+        Q->>DB: Persist prediction
+    end
+
+    FE->>API: GET job/status or refresh expense
+    API-->>FE: Classification status/result

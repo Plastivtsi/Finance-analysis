@@ -1,0 +1,16 @@
+# збірка
+target/
+frontend/dist/
+frontend/node_modules/
+.tools/
+
+# локальна база H2, секрет JWT
+data/
+
+# IDE / ОС
+.idea/
+*.iml
+.vscode/
+.DS_Store
+*.log
+backups/

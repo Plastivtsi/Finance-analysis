@@ -1,0 +1,10 @@
+flowchart TD
+    U[Authenticated user] --> FE[React SPA]
+    FE --> API[Expense / Group API]
+    API --> AUTHZ[Ownership + group membership checks]
+    AUTHZ --> SVC[Transactional service]
+    SVC --> DB[(expenses / shares / settlements)]
+    SVC --> AUDIT[group_audit_log]
+    SVC --> Q[classification_jobs]
+    Q --> W[ML worker]
+    W --> P[ml_predictions]

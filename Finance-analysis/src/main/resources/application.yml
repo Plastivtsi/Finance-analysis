@@ -1,0 +1,110 @@
+server:
+  port: ${PORT:8080}
+  # За reverse-proxy з TLS (NFR-03) враховуємо X-Forwarded-Proto: cookie стають Secure, вмикається HSTS
+  forward-headers-strategy: native
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+  compression:
+    enabled: true
+    mime-types: application/json,application/problem+json,text/html,text/css,application/javascript,text/csv
+  error:
+    whitelabel:
+      enabled: false
+
+spring:
+  application:
+    name: spendwise
+  datasource:
+    # За замовчуванням — вбудована H2 у файлі ./data (режим сумісності з PostgreSQL).
+    # Для PostgreSQL запускайте з профілем "postgres" (див. application-postgres.yml).
+    url: ${DB_URL:jdbc:h2:file:${spendwise.data-dir}/spendwise;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;LOCK_TIMEOUT=10000}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    default-property-inclusion: always
+    serialization:
+      write-dates-as-timestamps: false
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+  servlet:
+    multipart:
+      enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+  health:
+    mail:
+      enabled: false
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    persist-authorization: true
+
+spendwise:
+  data-dir: ${SPENDWISE_DATA_DIR:./data}
+  public-url: ${PUBLIC_URL:http://localhost:${server.port}}
+  seed-demo-data: ${SEED_DEMO:true}
+  dev-mailbox-enabled: ${DEV_MAILBOX:true}
+  mail-from: ${MAIL_FROM:SpendWise <no-reply@spendwise.local>}
+  jwt:
+    # Порожнє значення → секрет генерується і зберігається у ${data-dir}/.jwt-secret
+    secret: ${JWT_SECRET:}
+    access-token-ttl: PT15M
+    refresh-token-ttl: P14D
+  security:
+    require-email-verification: true
+    cors-origins: ${CORS_ORIGINS:http://localhost:5173}
+  rate-limit:
+    enabled: true
+    auth-per-minute: 20
+    write-per-minute: 240
+  backup:
+    # NFR-10: щоденна копія H2 + перевірка відновлення (для PostgreSQL — сервіс backup у docker-compose)
+    enabled: ${BACKUP_ENABLED:true}
+    cron: "0 30 3 * * *"
+    keep: 7
+  ml:
+    workers: 2
+    poll-interval-ms: 500
+    lease-seconds: 30
+    max-attempts: 3
+    auto-apply-threshold: 0.55
+
+logging:
+  level:
+    root: INFO
+    com.spendwise: INFO
+    org.hibernate.orm.deprecation: ERROR

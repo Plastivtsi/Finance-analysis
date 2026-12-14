@@ -1,0 +1,146 @@
+erDiagram
+    USERS ||--o{ EXPENSES : owns
+    USERS ||--o{ EMAIL_TOKENS : verifies
+    USERS ||--o{ REFRESH_TOKENS : refreshes
+    USERS ||--o{ CATEGORY_BUDGETS : configures
+    USERS ||--o{ GROUP_MEMBERS : joins
+    USERS ||--o{ GROUP_INVITATIONS : invites
+    USERS ||--o{ EXPENSE_GROUPS : creates
+    USERS ||--o{ EXPENSE_SHARES : receives
+    USERS ||--o{ SETTLEMENTS : participates
+    USERS ||--o{ ML_FEEDBACK : submits
+    CATEGORIES ||--o{ EXPENSES : classifies
+    CATEGORIES ||--o{ CATEGORY_BUDGETS : limits
+    CATEGORIES ||--o{ ML_PREDICTIONS : suggested
+    EXPENSE_GROUPS ||--o{ GROUP_MEMBERS : contains
+    EXPENSE_GROUPS ||--o{ GROUP_INVITATIONS : invites
+    EXPENSE_GROUPS ||--o{ EXPENSES : groups
+    EXPENSE_GROUPS ||--o{ SETTLEMENTS : settles
+    EXPENSE_GROUPS ||--o{ GROUP_AUDIT_LOG : audits
+    EXPENSES ||--o{ EXPENSE_SHARES : splits
+    EXPENSES ||--o| ML_PREDICTIONS : predicts
+    EXPENSES ||--o{ CLASSIFICATION_JOBS : queues
+    USERS ||--o{ CLASSIFICATION_JOBS : requests
+    USERS ||--o{ IDEMPOTENCY_KEYS : owns
+    USERS {
+      uuid id PK
+      varchar email UK
+      varchar password_hash
+      varchar display_name
+      varchar preferred_currency
+      varchar role
+      varchar status
+      boolean email_verified
+      boolean ml_consent
+      numeric monthly_budget
+      timestamptz created_at
+      timestamptz updated_at
+      bigint version
+    }
+    CATEGORIES {
+      uuid id PK
+      uuid owner_id FK
+      varchar name
+      varchar name_normalized
+      varchar color
+      varchar icon
+      varchar system_key UK
+      timestamptz created_at
+      bigint version
+    }
+    EXPENSES {
+      uuid id PK
+      uuid owner_id FK
+      uuid payer_id FK
+      uuid group_id FK
+      numeric amount
+      varchar currency
+      varchar description
+      date expense_date
+      uuid category_id FK
+      varchar split_type
+      timestamptz created_at
+      timestamptz updated_at
+      bigint version
+    }
+    EXPENSE_GROUPS {
+      uuid id PK
+      varchar name
+      varchar description
+      varchar kind
+      varchar base_currency
+      varchar status
+      uuid created_by FK
+      timestamptz created_at
+      timestamptz closed_at
+      uuid closed_by FK
+      bigint version
+    }
+    GROUP_MEMBERS {
+      uuid id PK
+      uuid group_id FK
+      uuid user_id FK
+      varchar role
+      varchar status
+      timestamptz joined_at
+    }
+    EXPENSE_SHARES {
+      uuid id PK
+      uuid expense_id FK
+      uuid user_id FK
+      numeric amount
+      numeric percent
+      int weight
+    }
+    SETTLEMENTS {
+      uuid id PK
+      uuid group_id FK
+      uuid debtor_id FK
+      uuid creditor_id FK
+      numeric amount
+      varchar currency
+      varchar status
+      varchar note
+      uuid created_by FK
+      timestamptz created_at
+      timestamptz resolved_at
+      uuid resolved_by FK
+      bigint version
+    }
+    CLASSIFICATION_JOBS {
+      uuid id PK
+      uuid expense_id FK
+      uuid owner_id FK
+      bigint source_version
+      varchar model_version
+      varchar status
+      int attempts
+      timestamptz available_at
+      timestamptz lease_until
+      uuid lease_token
+      uuid result_category_id FK
+      double result_confidence
+      boolean applied
+    }
+    ML_PREDICTIONS {
+      uuid id PK
+      uuid expense_id FK
+      uuid suggested_category_id FK
+      double confidence
+      varchar model_version
+      bigint source_version
+      boolean accepted
+      timestamptz created_at
+    }
+    GROUP_AUDIT_LOG {
+      uuid id PK
+      uuid group_id FK
+      uuid actor_id FK
+      varchar action
+      varchar entity_type
+      uuid entity_id
+      varchar summary
+      text details
+      varchar dedup_key UK
+      timestamptz created_at
+    }

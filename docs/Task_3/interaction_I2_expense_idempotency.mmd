@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor User
+    participant FE as React SPA
+    participant API as ExpenseController
+    participant S as ExpenseService
+    participant IDEM as IdempotencyService
+    participant DB as PostgreSQL/H2
+    User->>FE: Вводить суму, дату, опис
+    FE->>API: POST /expenses + Idempotency-Key
+    API->>S: createExpense
+    S->>IDEM: begin(user, operation, key, requestHash)
+    IDEM->>DB: find/insert idempotency record
+    S->>DB: validate category + INSERT expense
+    S->>DB: persist response snapshot/status
+    DB-->>S: commit
+    S-->>API: Expense DTO
+    API-->>FE: 201 Created
+    Note over FE,DB: Повтор із тим самим key і hash повертає збережений результат

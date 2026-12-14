@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor Creditor as Одержувач
+    participant FE as React SPA
+    participant API as GroupController
+    participant S as SettlementService
+    participant DB as PostgreSQL/H2
+    participant Audit as AuditService
+    Creditor->>FE: Підтверджує отримання коштів
+    FE->>API: POST confirm settlement
+    API->>S: confirm(userId, groupId, settlementId)
+    S->>DB: lock group then settlement
+    S->>S: check member + creditor + PENDING
+    alt status is PENDING
+      S->>DB: UPDATE status=CONFIRMED, resolved_at/by
+      S->>Audit: log settlement confirmation
+      Audit->>DB: INSERT group_audit_log
+      DB-->>S: commit
+      S-->>FE: confirmed
+    else already resolved / invalid actor
+      S-->>FE: 409 conflict or 403 forbidden
+    end

@@ -1,0 +1,541 @@
+# Ручно складений незалежний тестовий набір (не генерується шаблонами навчальних даних). Формат: опис<TAB>категорія
+Закупка в АТБ на вихідні	groceries
+хліб і молоко біля дому	groceries
+Сільпо — овочі та сир	groceries
+м'ясо на шашлик з ринку	groceries
+Фрукти для дітей	groceries
+кефір, батон, яйця	groceries
+продукти Novus	groceries
+Ашан великі закупи	groceries
+Капучино з собою	restaurants
+обід з колегами в Пузатій хаті	restaurants
+Піца на вечір Celentano	restaurants
+суші з доставкою Glovo	restaurants
+кава та круасан зранку	restaurants
+вечеря в ресторані на день народження	restaurants
+шаурма біля університету	restaurants
+бургер у McDonald's	restaurants
+Таксі додому Uklon	transport
+заправка OKKO повний бак	transport
+Bolt до вокзалу	transport
+проїзд у маршрутці	transport
+паркування в центрі	transport
+поповнила Leocard	transport
+мийка машини	transport
+шиномонтаж перед зимою	transport
+Оренда квартири за грудень	housing
+комуналка за листопад	housing
+платіж за світло YASNO	housing
+газ Нафтогаз	housing
+внесок ОСББ	housing
+вода Київводоканал	housing
+опалення за місяць	housing
+Поповнення Київстар	telecom
+інтернет Volia за місяць	telecom
+lifecell тариф	telecom
+Vodafone роумінг у Польщі	telecom
+домашній інтернет Тріолан	telecom
+Ліки в Подорожнику	health
+стоматолог пломба	health
+аналізи в Сінево	health
+вітаміни D3	health
+прийом у сімейного лікаря	health
+окуляри ЛюксОптика	health
+сироп від кашлю дитині	health
+Квитки в Планету Кіно	entertainment
+концерт Океану Ельзи	entertainment
+боулінг з друзями	entertainment
+квест-кімната на вихідних	entertainment
+гра в Steam на розпродажі	entertainment
+театр імені Франка	entertainment
+нові кросівки Nike	clothing
+зимова куртка Columbia	clothing
+джинси в Zara	clothing
+футболки H&M	clothing
+черевики Intertop	clothing
+шкарпетки та білизна	clothing
+Курс англійської на місяць	education
+книжки в Книгарні Є	education
+репетитор з математики	education
+онлайн-курс на Prometheus	education
+підручник з програмування	education
+зошити та ручки до школи	education
+готель у Львові на 2 ночі	travel
+квитки Укрзалізниця Київ — Львів	travel
+Airbnb на вихідні в Карпатах	travel
+авіаквитки Wizz Air до Барселони	travel
+Booking апартаменти	travel
+скіпас Буковель	travel
+страховка для подорожі за кордон	travel
+Netflix за місяць	subscriptions
+Spotify сімейний план	subscriptions
+YouTube Premium	subscriptions
+iCloud 200 ГБ	subscriptions
+ChatGPT Plus підписка	subscriptions
+Megogo на рік	subscriptions
+абонемент у Sport Life	sport
+басейн 8 занять	sport
+йога в студії	sport
+протеїн після тренувань	sport
+Decathlon гантелі	sport
+персональне тренування	sport
+пральний порошок і губки	household
+IKEA полиця та лампа	household
+Епіцентр фарба для стін	household
+постільна білизна JYSK	household
+сантехнік поміняв кран	household
+нова сковорідка	household
+навушники AirPods	electronics
+новий ноутбук Rozetka	electronics
+зарядка для телефону	electronics
+ремонт екрана телефону	electronics
+пилосос Comfy	electronics
+павербанк Xiaomi	electronics
+букет троянд для мами	gifts
+подарунок на день народження сестрі	gifts
+іграшка для племінника	gifts
+подарунковий сертифікат	gifts
+кульки та торт на свято	gifts
+стрижка в барбершопі	beauty
+манікюр	beauty
+шампунь і бальзам EVA	beauty
+парфуми Brocard	beauty
+косметолог чистка обличчя	beauty
+зубна паста та щітка	beauty
+корм для кота Royal Canin	pets
+ветеринар щеплення собаці	pets
+наповнювач для лотка	pets
+грумінг для собаки	pets
+іграшка для кота MasterZoo	pets
+донат на ЗСУ	other
+комісія за переказ	other
+відправка посилки Новою поштою	other
+штраф за порушення	other
+послуги нотаріуса	other
+благодійний внесок United24	other
+молоко, сметана й кисломолочний сир	groceries
+овочі на борщ	groceries
+Varus продукти на тиждень	groceries
+купила гречку і рис	groceries
+Фора після роботи	groceries
+яблука й банани на ринку	groceries
+курка та картопля на вечерю	groceries
+вівсянка й мед на сніданки	groceries
+закупи в Metro для дому	groceries
+Сільпо доставка продуктів додому	groceries
+питна вода 6 л і соки	groceries
+продукти на пікнік	groceries
+ковбаса й сир на бутерброди	groceries
+чай і печиво в супермаркеті	groceries
+риба на вечерю з Фуршету	groceries
+АТБ дрібні покупки	groceries
+заморожені вареники та пельмені	groceries
+спеції та соняшникова олія	groceries
+молочка у Вопаку	groceries
+зелень і помідори з базару	groceries
+крупи й макарони про запас	groceries
+борошно і цукор для випічки	groceries
+лате в Aroma Kava	restaurants
+обід у їдальні	restaurants
+доставка ролів Sushi Master	restaurants
+піцерія з друзями	restaurants
+сніданок у кафе	restaurants
+KFC баскет	restaurants
+бізнес-ланч біля офісу	restaurants
+чайові офіціанту	restaurants
+вечеря в грузинському ресторані	restaurants
+Львівські круасани	restaurants
+морозиво та лимонад у кав'ярні	restaurants
+доставка з Bolt Food	restaurants
+пиво в пабі з друзями	restaurants
+ресторан на річницю	restaurants
+кава у Starbucks	restaurants
+бургерна у центрі	restaurants
+фалафель на обід	restaurants
+суп і салат в обідню перерву	restaurants
+десерт у кондитерській	restaurants
+кальян і чай у лаунжі	restaurants
+рамен у центрі	restaurants
+хот-дог і какао на ходу	restaurants
+поповнення проїзного на метро	transport
+бензин А-95 на WOG	transport
+дизель на SOCAR	transport
+таксі в аеропорт Uber	transport
+квиток на трамвай	transport
+приміська електричка на роботу	transport
+заміна масла в авто	transport
+техогляд машини	transport
+автоцивілка ОСЦПВ	transport
+оренда самоката Bolt	transport
+велопрокат Nextbike	transport
+платна парковка в ТРЦ	transport
+гальмівні колодки на машину	transport
+нові літні шини	transport
+пропан для авто	transport
+проїзний на місяць	transport
+евакуатор після поломки	transport
+автомийка самообслуговування	transport
+нічне таксі Uklon	transport
+зарядка електромобіля	transport
+автобус до роботи	transport
+квиток на фунікулер	transport
+хостел у Кракові	travel
+квиток FlixBus до Варшави	travel
+Інтерсіті до Одеси	travel
+готель Radisson у Києві на ніч	travel
+екскурсія в Кам'янці-Подільському	travel
+візовий збір	travel
+оренда авто в Італії	travel
+бронювання котеджу на Шацьких озерах	travel
+квитки Ryanair	travel
+трансфер з аеропорту до готелю	travel
+путівка в Єгипет	travel
+садиба в Яремчі на три ночі	travel
+гостьовий будинок у Буковелі	travel
+додатковий багаж Wizz Air	travel
+туристична страховка	travel
+нічний потяг до Ужгорода	travel
+тур вихідного дня до Чернівців	travel
+бронювання на Hotels.com	travel
+спальний вагон купе	travel
+кемпінг біля озера	travel
+пором до острова	travel
+ночівля в мотелі по дорозі	travel
+готель біля моря в Затоці	travel
+аптека АНЦ знеболювальне	health
+аналіз крові в Діла	health
+МРТ коліна	health
+консультація кардіолога	health
+лікувальний масаж спини	health
+антибіотики за рецептом	health
+контактні лінзи	health
+УЗД черевної порожнини	health
+пластирі та бинти	health
+краплі для очей	health
+вакцинація від грипу	health
+професійна чистка зубів у стоматолога	health
+ортопедичні устілки	health
+тест на ковід	health
+рентген легень	health
+сеанс у психотерапевта	health
+пробіотики	health
+жарознижувальне в Аптеці 911	health
+тонометр в аптеці	health
+прийом ендокринолога	health
+зубний протез	health
+медичне страхування ДМС	health
+фізіотерапія після травми	health
+квартплата	housing
+оренда кімнати	housing
+вивіз сміття	housing
+електроенергія за жовтень	housing
+рахунок за водопостачання	housing
+обслуговування ліфта	housing
+депозит орендодавцю	housing
+комісія ріелтору за квартиру	housing
+платіж по іпотеці	housing
+податок на нерухомість	housing
+розподіл газу Газмережі	housing
+домофон абонплата	housing
+ДТЕК електрика	housing
+ЖЕК квартплата	housing
+послуги консьєржа	housing
+опалення Теплоенерго	housing
+оплата за квартиру господині	housing
+комунальні платежі в Приват24	housing
+повірка лічильника води	housing
+страхування квартири	housing
+оренда житла за січень	housing
+утримання будинку і прибудинкової території	housing
+внесок на ремонт під'їзду	housing
+педикюр	beauty
+фарбування волосся	beauty
+корекція брів і вій	beauty
+крем для обличчя	beauty
+дезодорант	beauty
+бритва Gillette і піна	beauty
+салон краси	beauty
+лазерна епіляція	beauty
+спа-процедури	beauty
+гель для душу	beauty
+лак для нігтів	beauty
+туш для вій Maybelline	beauty
+сонцезахисний крем	beauty
+барбер підстриг бороду	beauty
+косметика у Watsons	beauty
+маска для волосся	beauty
+зачіска на випускний	beauty
+пудра й помада	beauty
+масаж обличчя в салоні	beauty
+нарощування нігтів	beauty
+засоби для гоління	beauty
+шампунь у Prostor	beauty
+солярій	beauty
+мило ручної роботи	beauty
+светр у Reserved	clothing
+сукня на весілля	clothing
+пальто на осінь	clothing
+спортивні штани Adidas	clothing
+шапка й шарф	clothing
+взуття для дитини	clothing
+сорочка в офіс	clothing
+кофта Uniqlo	clothing
+кеди Converse	clothing
+шкіряний ремінь	clothing
+зимові рукавички	clothing
+шорти на літо	clothing
+куртка в секонд-хенді	clothing
+купальник	clothing
+костюм на співбесіду	clothing
+туфлі на підборах	clothing
+пуховик	clothing
+піжама	clothing
+спідниця в Mohito	clothing
+кепка New Era	clothing
+ремонт взуття, нові набійки	clothing
+плащ від дощу	clothing
+шкільна форма	clothing
+сумка-шопер	clothing
+семінар з маркетингу	education
+оплата навчання в університеті	education
+курси програмування Hillel	education
+вебінар з фінансової грамотності	education
+словник польської мови	education
+курс на Coursera	education
+урок польської з викладачем	education
+канцтовари до школи	education
+підготовка до НМТ	education
+гурток робототехніки для дитини	education
+Udemy курс Python	education
+збірник олімпіадних задач	education
+екзамен IELTS	education
+конференція для розробників	education
+художня школа для сина	education
+оплата музичної школи	education
+заняття в Малій академії наук	education
+навчальні матеріали до курсу	education
+курси водіння в автошколі	education
+зошити й олівці для першокласника	education
+методичка з фізики	education
+онлайн-школа Projector	education
+тренінг з публічних виступів	education
+вступний внесок до магістратури	education
+смартфон Samsung	electronics
+монітор Dell	electronics
+механічна клавіатура	electronics
+мишка Logitech	electronics
+телевізор LG	electronics
+кабель USB-C	electronics
+флешка 64 ГБ	electronics
+SSD диск на 1 ТБ	electronics
+відеокарта	electronics
+розумний годинник	electronics
+планшет iPad	electronics
+чохол для телефону	electronics
+роутер TP-Link	electronics
+принтер HP	electronics
+картридж для принтера	electronics
+ігрова консоль PlayStation	electronics
+фотоапарат Canon	electronics
+колонка JBL	electronics
+електронна книга PocketBook	electronics
+ремонт ноутбука	electronics
+захисне скло на екран	electronics
+зарядна станція EcoFlow	electronics
+веб-камера для дзвінків	electronics
+навушники Sony	electronics
+кіно в IMAX	entertainment
+стендап-шоу	entertainment
+атракціони в луна-парку	entertainment
+аквапарк	entertainment
+квитки на футбол	entertainment
+караоке з друзями	entertainment
+більярд	entertainment
+вхід у нічний клуб	entertainment
+цирк з дітьми	entertainment
+виставка в Мистецькому арсеналі	entertainment
+музей історії	entertainment
+зоопарк	entertainment
+настільні ігри в антикафе	entertainment
+фестиваль Atlas	entertainment
+мюзикл	entertainment
+комп'ютерний клуб	entertainment
+пейнтбол	entertainment
+картинг	entertainment
+опера	entertainment
+лазертаг	entertainment
+філармонія	entertainment
+попкорн і квитки в Multiplex	entertainment
+гра для Nintendo Switch	entertainment
+кінопоказ просто неба	entertainment
+подарунок колезі на день народження	gifts
+квіти на 8 березня	gifts
+сувенір для друга	gifts
+гроші в конверті на весілля	gifts
+іграшки дітям на Миколая	gifts
+подарунок мамі	gifts
+листівка та коробка цукерок	gifts
+подарунок вчительці	gifts
+набір косметики в подарунок	gifts
+букет на випускний	gifts
+подарунок на новосілля	gifts
+сертифікат у спа для подруги	gifts
+подарунки на Новий рік	gifts
+конверт на хрестини	gifts
+подарунок хлопцю на річницю	gifts
+скинулися на подарунок шефу	gifts
+квіти дружині	gifts
+подарункова упаковка	gifts
+подарунок бабусі	gifts
+пляшка вина в подарунок	gifts
+подарунок на 14 лютого	gifts
+подарунок доньці на випускний	gifts
+сюрприз для дружини	gifts
+гостинці для родини	gifts
+подарунок хрещениці	gifts
+сухий корм для собаки	pets
+консерви для кота	pets
+щеплення від сказу коту	pets
+нашийник і повідець	pets
+лежанка для собаки	pets
+кігтеточка	pets
+акваріум і рибки	pets
+корм для папуги	pets
+стерилізація кішки	pets
+шлейка для собаки	pets
+засіб від бліх	pets
+пелюшки для цуценяти	pets
+ласощі для пса	pets
+переноска для кота	pets
+покупки в зоомагазині	pets
+корм для рибок	pets
+клітка для хом'яка	pets
+огляд у ветклініці	pets
+пігулки від глистів для кота	pets
+вигул собаки догситером	pets
+дресирування собаки	pets
+миска для кота	pets
+зоотовари Petchoice	pets
+шампунь для собаки	pets
+деревний наповнювач	pets
+кросфіт на місяць	sport
+оренда тенісного корту	sport
+тренування з боксу	sport
+новий велосипед	sport
+прокат лиж	sport
+секція плавання для дитини	sport
+разове відвідування спортзалу	sport
+скелелазний зал	sport
+ролики	sport
+килимок для йоги	sport
+скакалка й еспандер	sport
+спортивне харчування	sport
+реєстраційний внесок на марафон	sport
+пілатес	sport
+абонемент у фітнес-клуб	sport
+ракетки для бадмінтону	sport
+турнік додому	sport
+прокат сноуборду	sport
+гімнастика для дітей	sport
+заняття танцями	sport
+секція єдиноборств	sport
+велотренажер	sport
+оренда футбольного поля	sport
+фітнес-клуб Apollo	sport
+Apple Music	subscriptions
+Disney+	subscriptions
+Google One	subscriptions
+Adobe Creative Cloud	subscriptions
+Microsoft 365	subscriptions
+Sweet.tv підписка	subscriptions
+PlayStation Plus	subscriptions
+Xbox Game Pass	subscriptions
+Notion підписка	subscriptions
+Duolingo Plus	subscriptions
+Dropbox	subscriptions
+Patreon	subscriptions
+Telegram Premium	subscriptions
+Medium membership	subscriptions
+GitHub Copilot	subscriptions
+Canva Pro	subscriptions
+Amazon Prime	subscriptions
+HBO Max	subscriptions
+Audible	subscriptions
+Takflix	subscriptions
+NordVPN	subscriptions
+Grammarly	subscriptions
+Tidal	subscriptions
+щомісячна підписка Kindle Unlimited	subscriptions
+мобільний зв'язок Київстар	telecom
+пакет інтернету в роумінгу	telecom
+домашній інтернет Київстар	telecom
+поповнення рахунку lifecell	telecom
+Укртелеком стаціонарний телефон	telecom
+Vodafone тариф Red	telecom
+eSIM для поїздки	telecom
+інтернет Ланет	telecom
+Datagroup інтернет	telecom
+поповнив телефон мамі	telecom
+супутникове телебачення	telecom
+кабельне телебачення	telecom
+пакет хвилин	telecom
+нова SIM-карта	telecom
+абонплата Starlink	telecom
+4G-інтернет на дачі	telecom
+зв'язок Vodafone для дитини	telecom
+провайдер Fregat	telecom
+рахунок за телефон за місяць	telecom
+поповнення мобільного через термінал	telecom
+IP-телефонія для офісу	telecom
+безлімітний тариф	telecom
+поповнення 4G-модема	telecom
+роумінг у Туреччині	telecom
+оптичний інтернет для дому	telecom
+єдиний податок ФОП	other
+обслуговування банківської картки	other
+поштові марки	other
+ксерокопія документів	other
+консультація адвоката	other
+держмито за закордонний паспорт	other
+поштомат Meest	other
+пожертва на притулок для тварин	other
+переказ батькам	other
+комісія за обмін валют	other
+страхування життя	other
+фото на документи	other
+послуги бухгалтера	other
+лотерейний квиток	other
+ремонт годинника	other
+кур'єрська доставка документів	other
+членський внесок у громадську організацію	other
+нотаріальне засвідчення перекладу	other
+оренда банківської скриньки	other
+відправка листа Укрпоштою	other
+пожертва в церкві	other
+комісія банкомата	other
+дрібні витрати	other
+збір на дрон	other
+миючі засоби	household
+рушники	household
+ремонт пральної машини	household
+лампочки	household
+батарейки	household
+набір посуду	household
+штори	household
+килим	household
+матрац	household
+клінінг квартири	household
+пакети для сміття	household
+паперові рушники та серветки	household
+насіння й розсада для дачі	household
+дриль	household
+шпалери	household
+цвяхи та кріплення в Леруа Мерлен	household
+контейнери для їжі	household
+ремонт меблів	household
+побутова хімія	household
+праска	household
+сушарка для білизни	household
+вішалки	household
+дверний замок	household
+електрик поміняв розетку	household

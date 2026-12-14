@@ -1,0 +1,6 @@
+# Профіль для PostgreSQL: SPRING_PROFILES_ACTIVE=postgres
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/spendwise}
+    username: ${DB_USER:spendwise}
+    password: ${DB_PASSWORD:spendwise}

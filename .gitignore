@@ -1,3 +1,4 @@
+
 # Python virtual environments
 .venv/
 venv/
@@ -17,6 +18,7 @@ __pycache__/
 # IDE
 .vscode/
 .idea/
+*.iml
 
 # Testing and coverage
 .pytest_cache/
@@ -27,6 +29,20 @@ htmlcov/
 build/
 dist/
 *.egg-info/
+
+# Java / Maven build
+target/
+
+# Frontend build and dependencies
+frontend/dist/
+frontend/node_modules/
+
+# Local tools
+.tools/
+
+# Local H2 database and backups
+data/
+backups/
 
 # Logs
 *.log

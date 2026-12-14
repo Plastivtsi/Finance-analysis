@@ -1,0 +1,20 @@
+flowchart LR
+    U[Користувач] --> FE[React SPA]
+    FE -->|HTTPS REST| API[Spring Boot API]
+    API --> SEC[Spring Security / JWT]
+    API --> AUTH[Auth module]
+    API --> EXP[Expense / Category]
+    API --> GROUP[Groups / Settlements]
+    API --> ANA[Analytics / Export]
+    API --> MLQ[Classification Job Service]
+    MLQ --> WORKER[ML Workers]
+    WORKER --> MODEL[TF-IDF + Softmax model]
+    AUTH --> DB[(H2 / PostgreSQL)]
+    EXP --> DB
+    GROUP --> DB
+    ANA --> DB
+    MLQ --> DB
+    API --> MAIL[MailService / Outbox]
+    MAIL --> DB
+    MAIL -. SMTP optional .-> SMTP[SMTP provider]
+    API --> OBS[Logs / Actuator]
